@@ -1,6 +1,6 @@
 # CGPU Aptitude Lab
 
-Weekly, timed placement-aptitude tests for TKMCE ECE students. The Vite frontend uses Supabase Auth and Postgres to store tests, per-user submissions, and administrator feedback.
+Weekly, timed placement-aptitude tests for TKMCE ECE students. The Vite frontend uses Supabase Auth and Postgres for quiz publishing, private student results, feedback and opt-in weekly rankings.
 
 ## Local development
 
@@ -11,20 +11,21 @@ npm run dev
 
 ## Login and access
 
-- Students sign up with email and password and can sign in immediately; email confirmation is disabled in Supabase Auth. **Remember me** keeps a session in local storage; otherwise the session uses session storage.
-- The account `bhaxvex11@gmail.com` is assigned the `admin` role by the database auth-user trigger. Create/sign up with that address and confirm it to access the admin console. All other accounts receive the student role.
+- Students create an account and sign in immediately; email confirmation is disabled in Supabase Auth. **Remember me** keeps a session in local storage; otherwise the session uses session storage.
+- The account `bhaxvex11@gmail.com` is assigned the `admin` role by the database auth-user trigger. The existing verified account is the administrator. All other accounts receive the student role.
 - Students can read only their own submission history. Admins can review all submissions, add per-attempt feedback, and publish weekly question batches.
-- The progress page also generates topic-based practice feedback from a student's missed questions.
+- The progress page generates topic-based practice feedback from missed questions.
+- Students can explicitly opt in to display a masked name and score on the public weekly ranklist. The admin publishes the final weekly standings from **Admin console → Finalize & publish**; names and scores are not public until then.
 
 ## Supabase setup
 
-The connected Supabase project has the schema and row-level security from `supabase/migrations/20261219000000_auth_roles_and_feedback.sql` applied. The migration is retained for reproducibility. The browser uses only the project's public publishable key; never put a service-role key in frontend code.
+The connected Supabase project has the migrations in `supabase/migrations/` applied. The browser uses only the project's public publishable key; never put a service-role key in frontend code.
 
-Email confirmation redirects are currently permitted for `http://localhost:5173/**` and Arena preview hosts (`https://**.e2b.app/**`). When deploying elsewhere, set the Supabase Auth Site URL and add that deployment's exact callback URL under Auth → URL Configuration.
+Arena preview and local Auth redirects are allowed. When deploying elsewhere, set the Supabase Auth Site URL and add that deployment's exact callback URL under Auth → URL Configuration.
 
 ## Weekly uploads
 
-From **Admin console → Publish next week**, upload a JSON file with 25 questions:
+From **Admin console → Publish next week**, upload a JSON file with 25 questions. The ready-to-upload first batch is `public/week-1-aptitude-test.json`.
 
 ```json
 {
@@ -36,4 +37,4 @@ From **Admin console → Publish next week**, upload a JSON file with 25 questio
 }
 ```
 
-The `correctIndex` is zero-based (0=A … 3=D). Each item in `questions` must have four options and one explanation. The active test is replaced when the admin publishes the batch.
+The correct answer index is zero-based (0=A … 3=D). Each question needs four options and an explanation. Publishing a batch replaces the currently active test; historical attempts remain available to their student and the admin.
