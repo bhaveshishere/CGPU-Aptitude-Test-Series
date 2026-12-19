@@ -37,4 +37,6 @@ From **Admin console → Publish next week**, upload a JSON file with 25 questio
 }
 ```
 
-The correct answer index is zero-based (0=A … 3=D). Each question needs four options and an explanation. Publishing a batch replaces the currently active test; historical attempts remain available to their student and the admin.
+The correct answer index is zero-based (0=A … 3=D). Each question needs four options and an explanation. You can also paste JSON directly in the admin console. For image/pattern questions, add the image filename as the 6th array field and alt text as the 7th, then select matching PNG/JPEG/WebP/GIF files (up to 5 MB each); the admin uploader stores them in the public quiz-media bucket and converts them to URLs. HTTPS image URLs also work. Publishing is validated and atomic, and the newly active quiz opens immediately; historical attempts remain private to their student and the admin.
+
+The active test is fetched from Supabase in newest-first order. The Admin uploader reports loading/publishing errors instead of silently showing a fallback test. The test media bucket accepts admin uploads only; public reads are limited to the images referenced in quiz questions.
