@@ -25,7 +25,7 @@ Arena preview and local Auth redirects are allowed. When deploying elsewhere, se
 
 ## Weekly uploads
 
-From **Admin console → Publish next week**, upload a JSON file with 25 questions. The ready-to-upload first batch is `public/week-1-aptitude-test.json`.
+From **Admin console → Publish next week**, use the blank CSV sheet template, fill it in Excel/Google Sheets, save as CSV, and upload; you can also paste CSV/TSV directly. JSON file upload/paste remains supported. The ready-to-upload first batch is `public/week-1-aptitude-test.json`.
 
 ```json
 {

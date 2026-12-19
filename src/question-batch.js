@@ -16,6 +16,42 @@ export function questionRows(batch) {
   });
 }
 
+function parseDelimited(text, delimiter) {
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'&&quoted&&text[i+1]==='"'){cell+='"';i++}
+    else if(c==='"')quoted=!quoted;
+    else if(c===delimiter&&!quoted){row.push(cell);cell=''}
+    else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}
+    else cell+=c;
+  }
+  row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
+  return rows;
+}
+
+export function parseQuestionInput(text, { week = 1, duration = 35 } = {}) {
+  const source=String(text||'').trim();
+  if(!source)throw new Error('Paste a JSON or spreadsheet-style question batch.');
+  if(source.startsWith('{')||source.startsWith('[')){
+    let parsed;try{parsed=JSON.parse(source)}catch(e){throw new Error(`Invalid JSON: ${e.message}`)}
+    return Array.isArray(parsed)?{week:Number(week),duration_minutes:Number(duration),questions:parsed}:{...parsed,week:parsed.week??Number(week),duration_minutes:parsed.duration_minutes??Number(duration)};
+  }
+  const firstLine=source.split(/\r?\n/,1)[0],delimiter=firstLine.includes('\t')?'\t':',';
+  const rows=parseDelimited(source,delimiter);
+  if(!rows.length)throw new Error('No question rows were found.');
+  const first=rows[0].map(v=>v.toLowerCase().trim()).join(' ');
+  if(first.includes('topic')&&(first.includes('question')||first.includes('prompt')))rows.shift();
+  const questions=rows.map((r,i)=>{
+    if(r.length<8)throw new Error(`Spreadsheet row ${i+1} needs 8 columns: topic, question, A, B, C, D, correct answer, explanation.`);
+    const key=r[6].trim().toUpperCase();
+    const correctIndex=/^[A-D]$/.test(key)?key.charCodeAt(0)-65:/^[0-3]$/.test(key)?Number(key):-1;
+    if(correctIndex<0)throw new Error(`Spreadsheet row ${i+1}: correct answer must be A, B, C or D.`);
+    return [r[0],r[1],[r[2],r[3],r[4],r[5]],correctIndex,r[7],r[8]||'',r[9]||''];
+  });
+  return {week:Number(week),duration_minutes:Number(duration),questions};
+}
+
 export function validateQuestionBatch(batch, { mediaUrls = {}, requireResolved = true } = {}) {
   if (!Number.isInteger(Number(batch?.week)) || Number(batch.week) < 1) throw new Error('Week must be a positive whole number.');
   if (!Array.isArray(batch.questions) || batch.questions.length !== 25) throw new Error('A weekly batch must contain exactly 25 questions.');
