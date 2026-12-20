@@ -1,1 +1,1 @@
-{"name":"cgpu-weekly-aptitude","version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","test":"node --test","preview":"vite preview --host 0.0.0.0"},"dependencies":{"@supabase/supabase-js":"^2.57.0","vite":"^6.3.5"},"devDependencies":{}}
+{"name":"cgpu-weekly-aptitude","version":"1.0.0","type":"module","scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","test":"node --test","preview":"vite preview --host 0.0.0.0"},"dependencies":{"@supabase/supabase-js":"^2.57.0","pdfjs-dist":"^6.5.438","vite":"^6.3.5"}}
