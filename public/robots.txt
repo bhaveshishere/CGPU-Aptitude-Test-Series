@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Explicitly permit AI search/crawling agents; the app itself still requires student sign-in.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://cgpu-aptitude-test-series.vercel.app/sitemap.xml
