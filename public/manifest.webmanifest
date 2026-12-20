@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "CGPU Aptitude Lab",
+  "short_name": "CGPU Quiz",
+  "description": "Weekly placement aptitude practice for TKMCE ECE.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#081827",
+  "theme_color": "#081827",
+  "icons": [
+    { "src": "/cgpu-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
