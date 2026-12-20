@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestionBatch, referencedImages, parseQuestionInput } from '../src/question-batch.js';
+import { parsePdfQuestionPaper } from '../src/pdf-quiz-import.js';
 const validQ = ['Topic', 'A question?', ['A', 'B', 'C', 'D'], 2, 'Shortcut.'];
 const batch = (q = validQ) => ({ week: 1, duration_minutes: 35, questions: Array.from({ length: 25 }, () => Array.isArray(q) ? [...q] : q) });
 
@@ -9,8 +10,11 @@ test('accepts a complete 25-question upload and preserves answer keys', () => {
   assert.equal(result.length, 25);
   assert.equal(result[0][3], 2);
 });
-test('rejects invalid counts and malformed options before upload', () => {
-  assert.throws(() => validateQuestionBatch({ week: 1, questions: [validQ] }), /exactly 25/);
+test('allows adjustable question counts from 1 to 100 and rejects out-of-range counts', () => {
+  assert.equal(validateQuestionBatch({week:1,questions:[validQ]}).length,1);
+  assert.equal(validateQuestionBatch({week:1,questions:Array.from({length:100},()=>validQ)}).length,100);
+  assert.throws(() => validateQuestionBatch({week:1,questions:[]}), /between 1 and 100/);
+  assert.throws(() => validateQuestionBatch({week:1,questions:Array.from({length:101},()=>validQ)}), /between 1 and 100/);
   assert.throws(() => validateQuestionBatch(batch(['Topic', 'Q?', ['A', 'B'], 0, 'Why'])), /exactly four/);
 });
 test('resolves image references and preserves accessible alt text', () => {
@@ -38,4 +42,15 @@ test('parses Google Sheets tab-separated rows and optional diagram columns', () 
   const parsed = parseQuestionInput('Topic\tQuestion\tA\tB\tC\tD\tCorrect\tExplanation\tImage filename\tImage alt\n'+Array.from({length:25},()=>row).join('\n'),{week:2,duration:35});
   assert.equal(parsed.questions[0][3],3); assert.equal(parsed.questions[0][5],'puzzle.png');
   assert.equal(parsed.questions[0][6],'Four tile sequence');
+});
+
+test('auto-fills question text, four choices, answer key, and explanation from a text PDF extraction', () => {
+  const source = 'Question 1: Q1. What is two plus two? [ARITHMETIC] (A) 1 (B) 2 (C) 4 (D) 5 Q2. Pick the last letter. [ALPHABET] (A) X (B) Y (C) Z (D) W Submission Confirmation Answer Key & Shortcut Explanations Q. Ans. Brief Shortcut / Explanation Q1 C Add two and two. Q2 C Z is the last letter.';
+  const result = parsePdfQuestionPaper(source);
+  assert.equal(result.length, 2);
+  assert.equal(result[0].question[1], 'What is two plus two?');
+  assert.deepEqual(result[0].question[2], ['1','2','4','5']);
+  assert.equal(result[0].question[3], 2);
+  assert.equal(result[0].question[4], 'Add two and two.');
+  assert.equal(result[1].question[3], 2);
 });
