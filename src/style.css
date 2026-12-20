@@ -9,3 +9,26 @@
 @media(max-width:600px){.uploadgrid{grid-template-columns:1fr}.uploadgrid input{max-width:100%;width:100%;min-height:44px}.template-link{display:inline-block;padding:4px 0}}
 .manualquestions{display:grid;gap:10px;margin:18px 0 24px}.manualquestion{border:1px solid #2a414f;border-radius:8px;background:#0b1d29;overflow:hidden}.manualquestion summary{cursor:pointer;list-style:none;padding:15px 18px;font:600 14px 'DM Mono';color:#e8f1f4;display:flex;justify-content:space-between;gap:12px}.manualquestion summary::-webkit-details-marker{display:none}.manualquestion[open] summary{border-bottom:1px solid #2a414f;color:#a2e6c9}.question-summary{color:#95a8b3;font:12px 'DM Sans'}.manualfields{padding:18px;display:grid;gap:14px}.manualfields label{display:grid;gap:7px;color:#b8c7ce;font-size:13px}.manualfields input,.manualfields textarea,.manualfields select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #304653;border-radius:5px;background:#071722;color:#edf3f5;font:14px 'DM Sans'}.manualfields textarea{min-height:72px;resize:vertical}.manualfields input[type=file]{font-size:12px}.manualoptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.manualquestion summary:focus-visible,.manualfields :focus-visible{outline:2px solid #96e3c3;outline-offset:2px}@media(max-width:600px){.manualoptions{grid-template-columns:1fr}.manualfields{padding:13px}.manualquestion summary{padding:13px}}
 .startquiz{padding:28px 24px}.startquiz>p{color:#bac8cf;line-height:1.7;max-width:720px}.startquiz ul{color:#aebec6;line-height:1.9;margin:18px 0 24px;padding-left:20px}.resultstats{margin:20px 0 26px}.resultstats b{font-size:16px!important;overflow-wrap:anywhere}@media(max-width:600px){.startquiz{padding:20px 16px}.resultstats{grid-template-columns:1fr}}
+/* Phone-first quiz completion and install controls */
+.installnav{color:var(--mint)!important;border:1px solid #345247;border-radius:5px}
+#submitstatus{min-height:1.6em;margin:12px 0;color:#c1ebd6;font-size:13px}
+#quiz .question{scroll-margin-top:145px}
+@media(max-width:600px){
+  html{scroll-padding-top:125px;-webkit-text-size-adjust:100%}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .top{position:sticky;top:0;padding-top:max(8px,env(safe-area-inset-top))}
+  .top nav{gap:2px}
+  .top nav .nav{min-height:44px;padding:10px 12px;font-size:11px}
+  .installnav{flex:0 0 auto!important}
+  .layout{padding-top:28px}
+  #testarea.panel{padding:16px 14px}
+  .question{scroll-margin-top:132px}
+  .options{gap:10px}
+  .options label{min-height:54px;padding:13px;gap:12px;font-size:14px;line-height:1.45;border-radius:6px;touch-action:manipulation}
+  .options input[type=radio]{width:21px;height:21px;flex:0 0 21px}
+  .fields input,.loginpanel input:not([type=checkbox]),textarea{border-radius:6px;padding:13px}
+  .submit{min-height:54px;border-radius:6px;padding:15px 18px;font-size:14px;touch-action:manipulation}
+  .rank-consent{min-height:54px;align-items:center}
+  .timer{position:sticky;top:100px;z-index:2;background:#0d202e}
+  .privacy{line-height:1.6}
+}
