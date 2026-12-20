@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestionBatch, referencedImages, parseQuestionInput } from '../src/question-batch.js';
 import { parsePdfQuestionPaper } from '../src/pdf-quiz-import.js';
+import { secondsRemaining, formatElapsed, serializeAttempt, deserializeAttempt } from '../src/attempt-state.js';
 const validQ = ['Topic', 'A question?', ['A', 'B', 'C', 'D'], 2, 'Shortcut.'];
 const batch = (q = validQ) => ({ week: 1, duration_minutes: 35, questions: Array.from({ length: 25 }, () => Array.isArray(q) ? [...q] : q) });
 
@@ -53,4 +54,19 @@ test('auto-fills question text, four choices, answer key, and explanation from a
   assert.equal(result[0].question[3], 2);
   assert.equal(result[0].question[4], 'Add two and two.');
   assert.equal(result[1].question[3], 2);
+});
+
+test('timer starts at the chosen timestamp and resumes from real elapsed time after reload', () => {
+  const startedAt = 1_000_000, duration = 35 * 60;
+  assert.equal(secondsRemaining(startedAt, duration, startedAt), 2100);
+  assert.equal(secondsRemaining(startedAt, duration, startedAt + 5_000), 2095);
+  assert.equal(secondsRemaining(startedAt, duration, startedAt + 17 * 60_000), 1080);
+  assert.equal(secondsRemaining(startedAt, duration, startedAt + 35 * 60_000), 0);
+  assert.equal(formatElapsed(91), '1m 31s');
+});
+
+test('saved attempt reload preserves selected answers and student fields', () => {
+  const attempt = {startedAt:1234,durationSeconds:2100,answers:[2,null,0],fullName:'Test Student',rollNumber:'ECE24',query:'Q2 wording',leaderboardOptIn:true};
+  assert.deepEqual(deserializeAttempt(serializeAttempt(attempt)),attempt);
+  assert.equal(deserializeAttempt('{bad json'),null);
 });

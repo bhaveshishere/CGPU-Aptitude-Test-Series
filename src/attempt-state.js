@@ -1,0 +1,25 @@
+export function secondsRemaining(startedAt, durationSeconds, now = Date.now()) {
+  const start = Number(startedAt);
+  const duration = Number(durationSeconds);
+  if (!Number.isFinite(start) || !Number.isFinite(duration) || duration <= 0) return 0;
+  return Math.max(0, Math.ceil((start + duration * 1000 - Number(now)) / 1000));
+}
+
+export function serializeAttempt(state) {
+  return JSON.stringify(state);
+}
+
+export function deserializeAttempt(serialized) {
+  if (!serialized) return null;
+  try {
+    const value = JSON.parse(serialized);
+    return value && typeof value === 'object' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function formatElapsed(seconds) {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  return `${Math.floor(total / 60)}m ${String(total % 60).padStart(2, '0')}s`;
+}
