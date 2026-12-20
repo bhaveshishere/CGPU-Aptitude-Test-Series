@@ -54,7 +54,7 @@ export function parseQuestionInput(text, { week = 1, duration = 35 } = {}) {
 
 export function validateQuestionBatch(batch, { mediaUrls = {}, requireResolved = true } = {}) {
   if (!Number.isInteger(Number(batch?.week)) || Number(batch.week) < 1) throw new Error('Week must be a positive whole number.');
-  if (!Array.isArray(batch.questions) || batch.questions.length !== 25) throw new Error('A weekly batch must contain exactly 25 questions.');
+  if (!Array.isArray(batch.questions) || batch.questions.length < 1 || batch.questions.length > 100) throw new Error('A weekly batch must contain between 1 and 100 questions.');
   const questions = questionRows(batch);
   return questions.map((q, i) => {
     const ref = q[5];

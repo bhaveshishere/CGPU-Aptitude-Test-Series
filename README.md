@@ -25,8 +25,8 @@ Arena preview and local Auth redirects are allowed. When deploying elsewhere, se
 
 ## Weekly quiz authoring
 
-From **Admin console → Build & publish a weekly quiz**, set the week and duration, then fill the 25 expandable question cards. Each card has a topic, question, four options, correct answer, explanation, and optional image plus accessible description. A text-based PDF can be selected as a local reference; its extractable text appears for copying into question fields. Scanned PDFs are not OCR'd. Images are uploaded to the quiz media bucket (PNG/JPEG/WebP/GIF, up to 5 MB each). JSON/CSV quiz-file upload is not part of this workflow.
+From **Admin console → Build & publish a weekly quiz**, set the week, time limit, and question count (1–100). Upload a text-based PDF to automatically fill matching numbered questions, A–D choices, answer keys, and explanations; review and edit the populated fields before publishing. Scanned PDFs are not OCR'd. Each question can also be authored manually and can include an optional image plus accessible description. Images are uploaded to the quiz media bucket (PNG/JPEG/WebP/GIF, up to 5 MB each). JSON/CSV quiz-file upload is not part of this workflow.
 
-Publishing validates all 25 questions and activates the batch for students; the configured duration is used by the timed test.
+Publishing validates the chosen number of questions and activates the batch for students; the configured time limit is used by the timed test.
 
 The active test is fetched from Supabase in newest-first order. The Admin uploader reports loading/publishing errors instead of silently showing a fallback test. The test media bucket accepts admin uploads only; public reads are limited to the images referenced in quiz questions.
