@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestionBatch, referencedImages, parseQuestionInput } from '../src/question-batch.js';
 import { parsePdfQuestionPaper } from '../src/pdf-quiz-import.js';
-import { secondsRemaining, formatElapsed, serializeAttempt, deserializeAttempt } from '../src/attempt-state.js';
+import { secondsRemaining, formatElapsed, serializeAttempt, deserializeAttempt, isAttemptBeforeReset } from '../src/attempt-state.js';
 const validQ = ['Topic', 'A question?', ['A', 'B', 'C', 'D'], 2, 'Shortcut.'];
 const batch = (q = validQ) => ({ week: 1, duration_minutes: 35, questions: Array.from({ length: 25 }, () => Array.isArray(q) ? [...q] : q) });
 
@@ -63,6 +63,13 @@ test('timer starts at the chosen timestamp and resumes from real elapsed time af
   assert.equal(secondsRemaining(startedAt, duration, startedAt + 17 * 60_000), 1080);
   assert.equal(secondsRemaining(startedAt, duration, startedAt + 35 * 60_000), 0);
   assert.equal(formatElapsed(91), '1m 31s');
+});
+
+test('admin performance reset invalidates older saved attempts but preserves attempts started after reset', () => {
+  const resetAt = '2026-12-21T10:00:00.000Z';
+  assert.equal(isAttemptBeforeReset({startedAt:Date.parse('2026-12-21T09:59:59.000Z')},resetAt),true);
+  assert.equal(isAttemptBeforeReset({startedAt:Date.parse('2026-12-21T10:00:01.000Z')},resetAt),false);
+  assert.equal(isAttemptBeforeReset({startedAt:123},null),false);
 });
 
 test('saved attempt reload preserves selected answers and student fields', () => {

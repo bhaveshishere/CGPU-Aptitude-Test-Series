@@ -5,6 +5,12 @@ export function secondsRemaining(startedAt, durationSeconds, now = Date.now()) {
   return Math.max(0, Math.ceil((start + duration * 1000 - Number(now)) / 1000));
 }
 
+export function isAttemptBeforeReset(state, resetAt) {
+  const startedAt = Number(state?.startedAt);
+  const resetTime = Date.parse(resetAt);
+  return Number.isFinite(startedAt) && Number.isFinite(resetTime) && resetTime > startedAt;
+}
+
 export function serializeAttempt(state) {
   return JSON.stringify(state);
 }
