@@ -32,3 +32,4 @@
   .timer{position:sticky;top:100px;z-index:2;background:#0d202e}
   .privacy{line-height:1.6}
 }
+.notify-panel{max-width:720px;margin-top:25px}.notify-options{display:grid;gap:12px;margin:22px 0}.notify-options label{display:flex;align-items:flex-start;gap:13px;padding:17px;border:1px solid #2a404e;background:#0a1b28;border-radius:5px;cursor:pointer}.notify-options input{width:20px;height:20px;accent-color:var(--mint);flex:0 0 auto}.notify-options b,.notify-options small{display:block}.notify-options b{font:500 13px Manrope}.notify-options small{margin-top:5px;color:var(--muted);font-size:11px;line-height:1.55}.notify-panel .export{min-height:42px}
