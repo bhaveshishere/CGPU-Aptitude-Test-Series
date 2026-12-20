@@ -23,20 +23,10 @@ The connected Supabase project has the migrations in `supabase/migrations/` appl
 
 Arena preview and local Auth redirects are allowed. When deploying elsewhere, set the Supabase Auth Site URL and add that deployment's exact callback URL under Auth → URL Configuration.
 
-## Weekly uploads
+## Weekly quiz authoring
 
-From **Admin console → Publish next week**, use the blank CSV sheet template, fill it in Excel/Google Sheets, save as CSV, and upload; you can also paste CSV/TSV directly. JSON file upload/paste remains supported. The ready-to-upload first batch is `public/week-1-aptitude-test.json`.
+From **Admin console → Build & publish a weekly quiz**, set the week and duration, then fill the 25 expandable question cards. Each card has a topic, question, four options, correct answer, explanation, and optional image plus accessible description. A text-based PDF can be selected as a local reference; its extractable text appears for copying into question fields. Scanned PDFs are not OCR'd. Images are uploaded to the quiz media bucket (PNG/JPEG/WebP/GIF, up to 5 MB each). JSON/CSV quiz-file upload is not part of this workflow.
 
-```json
-{
-  "week": 2,
-  "duration_minutes": 35,
-  "questions": [
-    ["Topic", "Question text", ["A", "B", "C", "D"], 0, "Shortcut explanation"]
-  ]
-}
-```
-
-The correct answer index is zero-based (0=A … 3=D). Each question needs four options and an explanation. You can also paste JSON directly in the admin console. For image/pattern questions, add the image filename as the 6th array field and alt text as the 7th, then select matching PNG/JPEG/WebP/GIF files (up to 5 MB each); the admin uploader stores them in the public quiz-media bucket and converts them to URLs. HTTPS image URLs also work. Publishing is validated and atomic, and the newly active quiz opens immediately; historical attempts remain private to their student and the admin.
+Publishing validates all 25 questions and activates the batch for students; the configured duration is used by the timed test.
 
 The active test is fetched from Supabase in newest-first order. The Admin uploader reports loading/publishing errors instead of silently showing a fallback test. The test media bucket accepts admin uploads only; public reads are limited to the images referenced in quiz questions.
