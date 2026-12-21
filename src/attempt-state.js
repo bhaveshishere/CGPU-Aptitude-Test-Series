@@ -1,3 +1,21 @@
+export function beginTimedAttempt({ name, rollNumber, durationMinutes, questionCount, existing = null, now = Date.now() }) {
+  const fullName = String(name || '').trim();
+  const roll = String(rollNumber || '').trim();
+  if (!fullName || !roll) throw new Error('Name and roll/admission number are required before the timer starts.');
+  const hasStarted = Number.isFinite(Number(existing?.startedAt)) && Number(existing?.startedAt) > 0;
+  return {
+    ...(existing || {}),
+    startedAt: hasStarted ? Number(existing.startedAt) : Number(now),
+    durationSeconds: hasStarted ? Number(existing.durationSeconds) : Number(durationMinutes) * 60,
+    answers: existing?.answers || Array(questionCount).fill(null),
+    fullName,
+    rollNumber: roll,
+    query: existing?.query || '',
+    leaderboardOptIn: Boolean(existing?.leaderboardOptIn),
+    submitted: false
+  };
+}
+
 export function secondsRemaining(startedAt, durationSeconds, now = Date.now()) {
   const start = Number(startedAt);
   const duration = Number(durationSeconds);
