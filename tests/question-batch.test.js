@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateQuestionBatch, referencedImages, parseQuestionInput } from '../src/question-batch.js';
 import { parsePdfQuestionPaper } from '../src/pdf-quiz-import.js';
-import { secondsRemaining, formatElapsed, serializeAttempt, deserializeAttempt, isAttemptBeforeReset } from '../src/attempt-state.js';
+import { secondsRemaining, formatElapsed, serializeAttempt, deserializeAttempt, isAttemptBeforeReset, beginTimedAttempt } from '../src/attempt-state.js';
 const validQ = ['Topic', 'A question?', ['A', 'B', 'C', 'D'], 2, 'Shortcut.'];
 const batch = (q = validQ) => ({ week: 1, duration_minutes: 35, questions: Array.from({ length: 25 }, () => Array.isArray(q) ? [...q] : q) });
 
@@ -63,6 +63,20 @@ test('timer starts at the chosen timestamp and resumes from real elapsed time af
   assert.equal(secondsRemaining(startedAt, duration, startedAt + 17 * 60_000), 1080);
   assert.equal(secondsRemaining(startedAt, duration, startedAt + 35 * 60_000), 0);
   assert.equal(formatElapsed(91), '1m 31s');
+});
+
+test('timed attempt begins only after required identity details are confirmed', () => {
+  assert.throws(() => beginTimedAttempt({name:'',rollNumber:'ECE01',durationMinutes:35,questionCount:25,now:500}), /required before the timer starts/);
+  assert.throws(() => beginTimedAttempt({name:'Student',rollNumber:'',durationMinutes:35,questionCount:25,now:500}), /required before the timer starts/);
+  const attempt=beginTimedAttempt({name:' Student Name ',rollNumber:' ECE01 ',durationMinutes:35,questionCount:2,now:500});
+  assert.equal(attempt.startedAt,500);
+  assert.equal(attempt.durationSeconds,2100);
+  assert.equal(attempt.fullName,'Student Name');
+  assert.equal(attempt.rollNumber,'ECE01');
+  assert.deepEqual(attempt.answers,[null,null]);
+  const resumed=beginTimedAttempt({name:'Student Name',rollNumber:'ECE01',durationMinutes:35,questionCount:2,existing:{...attempt,answers:[1,null]},now:900});
+  assert.equal(resumed.startedAt,500);
+  assert.deepEqual(resumed.answers,[1,null]);
 });
 
 test('admin performance reset invalidates older saved attempts but preserves attempts started after reset', () => {
