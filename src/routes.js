@@ -1,6 +1,7 @@
 export const routeNames=new Set(['home','login','register','quiz','board','results','notifications','admin/overview','admin/retakes','admin/analytics','admin/resets','admin/builder','admin/feedback']);
 export function normalizeRoute(route){if(route==='admin')return'admin/overview';return routeNames.has(route)?route:'home'}
-export function routeFromHash(hash=''){if(!String(hash).startsWith('#/'))return'home';let route=String(hash).slice(2).split('?')[0];if(route.endsWith('/'))route=route.slice(0,-1);return normalizeRoute(route)}
+export function routeFromPath(pathname='/'){let route=String(pathname||'/').replace(/^\/+|\/+$/g,'');if(!route||route==='index.html')return'home';return normalizeRoute(route)}
+export function pathForRoute(route){route=normalizeRoute(route);return route==='home'?'/':`/${route}`}
 export function routeTop(route){return route.startsWith('admin/')?'admin':route}
 export function sectionForRoute(route){return({'admin/overview':'admin-lifecycle','admin/retakes':'admin-retakes','admin/analytics':'admin-analytics','admin/resets':'admin-resets','admin/builder':'admin-builder','admin/feedback':'admin-feedback'})[route]||'admin-lifecycle'}
 export function routeForSection(section){return({'admin-lifecycle':'admin/overview','admin-retakes':'admin/retakes','admin-analytics':'admin/analytics','admin-resets':'admin/resets','admin-builder':'admin/builder','admin-feedback':'admin/feedback'})[section]||'admin/overview'}

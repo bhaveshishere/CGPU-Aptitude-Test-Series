@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { routeFromHash, routeTop, sectionForRoute, routeForSection, routeForActive } from './routes.js';
+import { routeFromPath, pathForRoute, routeTop, sectionForRoute, routeForSection, routeForActive } from './routes.js';
 
-test('parses hash routes while ignoring query parameters and normalizing unknown paths', () => {
-  assert.equal(routeFromHash('#/quiz'), 'quiz');
-  assert.equal(routeFromHash('#/admin/builder?week=12'), 'admin/builder');
-  assert.equal(routeFromHash('#/admin/'), 'admin/overview');
-  assert.equal(routeFromHash('#/not-a-route'), 'home');
+test('maps clean paths to routes and normalizes unknown paths', () => {
+  assert.equal(routeFromPath('/'), 'home');
+  assert.equal(routeFromPath('/quiz'), 'quiz');
+  assert.equal(routeFromPath('/admin/builder/'), 'admin/builder');
+  assert.equal(routeFromPath('/admin/'), 'admin/overview');
+  assert.equal(routeFromPath('/not-a-route'), 'home');
+  assert.equal(pathForRoute('home'), '/');
+  assert.equal(pathForRoute('admin/builder'), '/admin/builder');
 });
 
 test('admin sections map both ways and share a top-level scroll context', () => {
