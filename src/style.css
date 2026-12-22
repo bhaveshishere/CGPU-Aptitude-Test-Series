@@ -274,3 +274,10 @@ button:active{transform:scale(.97)}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 @media(max-width:680px) and (display-mode:standalone){.top{min-height:calc(64px + env(safe-area-inset-top))}}
+
+/* Keep the mobile account sheet responsive and expose admin access in the dock. */
+@media(max-width:680px){
+  body:has(.profile-menu:not([hidden]))::after{background:rgba(16,36,29,.42);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .mobile-tabbar.has-admin{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mobile-tabbar.has-admin button{font-size:9px}
+}
