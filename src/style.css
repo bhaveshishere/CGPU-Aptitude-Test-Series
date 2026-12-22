@@ -257,3 +257,20 @@ button:active{transform:scale(.97)}
 .home-feature-grid article:hover,.home-feature-grid article:focus-within{border-color:#b7c9be;box-shadow:0 8px 22px #10241d10}
 :root[data-theme="dark"] .home-feature-grid article>span{background:#1e382b;color:#a6e7c2;filter:grayscale(1)}
 @media(prefers-reduced-motion:reduce){.home-feature-grid article:hover,.home-feature-grid article:focus-within{transform:none}}
+
+/* Installed/mobile Safari ergonomics: safe areas, lighter compositing, and touch-sized controls. */
+@media(max-width:680px){
+  html{scroll-behavior:auto;scroll-padding-top:calc(72px + env(safe-area-inset-top))}
+  .top{padding-top:env(safe-area-inset-top);min-height:calc(64px + env(safe-area-inset-top))}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom));overscroll-behavior-y:auto}
+  .mobile-tabbar{bottom:8px;padding-bottom:calc(7px + env(safe-area-inset-bottom));background:#fbfdfb;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .mobile-tabbar button{min-height:48px}
+  button,a,[role="button"]{touch-action:manipulation}
+  input,select,textarea{font-size:16px}
+  .hero-depth-plane{display:none}
+  .home-feature-grid article::after{display:none}
+  .home-feature-grid article.spotlight-on{transform:none;box-shadow:0 4px 14px #10241d0e}
+  .cube-orbit,.cube-shadow{animation:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+@media(max-width:680px) and (display-mode:standalone){.top{min-height:calc(64px + env(safe-area-inset-top))}}

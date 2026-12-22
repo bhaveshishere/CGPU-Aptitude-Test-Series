@@ -1,4 +1,4 @@
-const CACHE = 'cgpu-shell-v1';
+const CACHE = 'cgpu-shell-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/cgpu-icon.svg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
