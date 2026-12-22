@@ -282,3 +282,17 @@ button:active{transform:scale(.97)}
   .mobile-tabbar.has-admin{grid-template-columns:repeat(5,minmax(0,1fr))}
   .mobile-tabbar.has-admin button{font-size:9px}
 }
+
+/* The dock Profile tab is a direct route to the signed-in user's private progress. */
+@media(max-width:680px){
+  .home-3d-cube{display:none!important}
+  .quick-preview-head{min-height:36px}
+  .home-hero-grid>*{min-width:0}
+  .mobile-tabbar{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .mobile-tabbar button{min-width:0;overflow:hidden}
+  .mobile-tabbar button.is-active{font-weight:750}
+  .admin,.result,.rankpage,.dashboard,.home-page,.loginpage{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .admin,.result,.rankpage,.dashboard{padding-left:16px;padding-right:16px}
+  .panel,.quiz-card,.rankweek,.scorecard,.home-preview{min-width:0}
+  .tablewrap{max-width:100%}
+}
