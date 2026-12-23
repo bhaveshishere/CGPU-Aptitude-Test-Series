@@ -21,7 +21,6 @@ npm run dev
 
 The connected Supabase project has the migrations in `supabase/migrations/` applied. The browser uses only the project's public publishable key; never put a service-role key in frontend code.
 
-The frontend talks to Supabase over its HTTPS Auth/PostgREST APIs via `supabase-js`; it does not open PostgreSQL sockets. Supabase manages the database connection pool behind those APIs, so the browser must not use a direct database or pooler connection string. If a future server-side worker needs direct PostgreSQL access, use Supabase's transaction pooler for short-lived/serverless work and keep its credentials in server-only secrets. Keep frontend selects projected to the columns needed by the view (the Admin overview avoids selecting whole submission and retake-request rows).
 
 Arena preview and local Auth redirects are allowed. When deploying elsewhere, set the Supabase Auth Site URL and add that deployment's exact callback URL under Auth → URL Configuration.
 
