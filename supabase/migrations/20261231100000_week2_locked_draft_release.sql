@@ -13,6 +13,7 @@ create table if not exists public.cgpu_quiz_drafts (
 alter table public.cgpu_quiz_drafts enable row level security;
 revoke all on public.cgpu_quiz_drafts from anon, public;
 grant select, insert, update, delete on public.cgpu_quiz_drafts to authenticated;
+drop policy if exists cgpu_quiz_drafts_admin_only on public.cgpu_quiz_drafts;
 create policy cgpu_quiz_drafts_admin_only on public.cgpu_quiz_drafts
   for all to authenticated
   using (public.cgpu_is_admin())
@@ -95,7 +96,8 @@ values (
     ["Chain rule","A group of 18 workers can complete a project in 20 days, working 7 hours per day. After 5 days, 6 workers leave. How many additional days will the remaining workers need to finish the work, if they continue at 7 hours per day?",["18 days","20 days","22.5 days","25 days"],2,"Total work = 18×20×7 = 2520 worker-hours. Done in 5 days = 18×5×7 = 630. Remaining = 1890. With 12 workers at 7 h/day, days = 1890/(12×7)=22.5."]
   ]$week2$::jsonb,
   'Week_2 .pdf'
-);
+)
+on conflict (week) do nothing;
 
 -- Keep the seeded draft's API surface private to admins; no student-facing release path
 -- can read its questions until the admin-only RPC publishes it into cgpu_tests.
