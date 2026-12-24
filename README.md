@@ -12,7 +12,7 @@ npm run dev
 ## Login and access
 
 - Students create an account and sign in immediately; email confirmation is disabled in Supabase Auth. **Remember me** keeps a session in local storage; otherwise the session uses session storage.
-- The account `bhaxvex11@gmail.com` is assigned the `admin` role by the database auth-user trigger. The existing verified account is the administrator. All other accounts receive the student role.
+- The accounts `bhaxvex11@gmail.com` and `krishnapriya9101@gmail.com` are assigned the `admin` role by the database auth-user trigger. All other accounts receive the student role.
 - Students can read only their own submission history. Admins can review all submissions, add per-attempt feedback, publish weekly question batches, and clear a student's full performance history from **Student performance resets**. A reset permanently deletes their submissions and feedback, refreshes any affected published ranklists, and invalidates their saved local attempt at next sign-in.
 - The progress page generates topic-based practice feedback from missed questions.
 - Students can explicitly opt in to display a masked name and score on the public weekly ranklist. The admin publishes the final weekly standings from **Admin console → Finalize & publish**; names and scores are not public until then.
