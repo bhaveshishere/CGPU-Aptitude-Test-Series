@@ -296,3 +296,77 @@ button:active{transform:scale(.97)}
   .panel,.quiz-card,.rankweek,.scorecard,.home-preview{min-width:0}
   .tablewrap{max-width:100%}
 }
+
+/* Clear, high-contrast quiz actions and request controls in both themes. */
+.quiz-actions .quiz-open,
+.quiz-actions .request-access,
+.quiz-actions .quiz-review {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #155b43;
+  border-radius: 9px;
+  background: #155b43;
+  color: #fff;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px #102c2024;
+}
+.quiz-actions .quiz-open:hover,
+.quiz-actions .request-access:hover,
+.quiz-actions .quiz-review:hover {
+  background: #104632;
+  border-color: #104632;
+  color: #fff;
+}
+.quiz-actions .quiz-open:focus-visible,
+.quiz-actions .request-access:focus-visible,
+.quiz-actions .quiz-review:focus-visible {
+  outline: 3px solid #38866a;
+  outline-offset: 3px;
+}
+.quiz-actions .request-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #a97824;
+  border-radius: 9px;
+  background: #fff7e6;
+  color: #68440b;
+  font-weight: 650;
+}
+:root[data-theme="dark"] .quiz-actions .quiz-open,
+:root[data-theme="dark"] .quiz-actions .request-access,
+:root[data-theme="dark"] .quiz-actions .quiz-review {
+  background: #27734f;
+  border-color: #58a77e;
+  color: #fff;
+}
+:root[data-theme="dark"] .quiz-actions .quiz-open:hover,
+:root[data-theme="dark"] .quiz-actions .request-access:hover,
+:root[data-theme="dark"] .quiz-actions .quiz-review:hover {
+  background: #32835d;
+  border-color: #79c99a;
+  color: #fff;
+}
+:root[data-theme="dark"] .quiz-actions .quiz-open:focus-visible,
+:root[data-theme="dark"] .quiz-actions .request-access:focus-visible,
+:root[data-theme="dark"] .quiz-actions .quiz-review:focus-visible { outline-color: #a6e7c2; }
+:root[data-theme="dark"] .quiz-actions .request-status {
+  border-color: #92733a;
+  background: #342b18;
+  color: #f2d69b;
+}
+:root[data-theme="dark"] .quiz-status.is-live { background: #203b2d; color: #b8f0d0; }
+:root[data-theme="dark"] .quiz-status.is-closed { background: #392f1c; color: #f2d69b; }
+:root[data-theme="dark"] .tablewrap { background: var(--surface); border-color: var(--border); }
+:root[data-theme="dark"] .tablewrap td { color: var(--text); }
+@media (max-width: 680px) {
+  .quiz-actions .quiz-open, .quiz-actions .request-access, .quiz-actions .quiz-review { width: 100%; }
+}
