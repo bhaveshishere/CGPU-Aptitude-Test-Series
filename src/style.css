@@ -370,3 +370,10 @@ button:active{transform:scale(.97)}
 @media (max-width: 680px) {
   .quiz-actions .quiz-open, .quiz-actions .request-access, .quiz-actions .quiz-review { width: 100%; }
 }
+.forgot-password{display:block;margin:10px 0 0 auto;padding:7px 0;border:0;background:transparent;color:var(--forest);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.forgot-password:hover{color:var(--forest-dark)}
+.forgot-password:focus-visible{outline:3px solid #38866a;outline-offset:3px;border-radius:3px}
+:root[data-theme="dark"] .forgot-password{color:#8bd9ae}
+:root[data-theme="dark"] .forgot-password:hover{color:#b3efcb}
+.recovery-page{align-items:center;justify-content:center}
+.recovery-page .loginpanel{width:min(100%,520px)}
